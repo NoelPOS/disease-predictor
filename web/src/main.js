@@ -67,8 +67,8 @@ async function loadModel(filename) {
     try {
         console.log(`Loading model ${filename}...`);
         
-        // This stops weird caching issues during dev
-        const url = `/models/${filename}?v=${Date.now()}`;
+        // Use relative path so it works locally AND on GitHub Pages subdirectories
+        const url = `./models/${filename}`;
         
         currentSession = await ort.InferenceSession.create(url, { executionProviders: ['wasm'] });
         console.log("Model loaded successfully.");
