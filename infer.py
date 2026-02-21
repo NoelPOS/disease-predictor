@@ -1,9 +1,15 @@
 import pandas as pd
 import numpy as np
 from joblib import load
+import argparse
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Disease Prediction Inference')
+    parser.add_argument('--model', type=str, default='decision_tree', choices=['mnb', 'decision_tree', 'random_forest', 'gradient_boost'], help='Model to use for inference')
+    parser.add_argument('--symptoms', type=str, nargs='*', help='List of symptoms to set to 1. E.g., --symptoms itching skin_rash')
+    args = parser.parse_args()
+
     # Set value of 1 corresponding to the symptom
     symptoms = {'itching': 1, 'skin_rash': 1, 'nodal_skin_eruptions': 0, 'continuous_sneezing': 0,
                 'shivering': 0, 'chills': 0, 'joint_pain': 0, 'stomach_pain': 0, 'acidity': 0, 'ulcers_on_tongue': 0,
@@ -30,13 +36,32 @@ if __name__ == '__main__':
                 'stomach_bleeding': 0, 'distention_of_abdomen': 0, 'history_of_alcohol_consumption': 0, 'fluid_overload.1': 0,
                 'blood_in_sputum': 0, 'prominent_veins_on_calf': 0, 'palpitations': 0, 'painful_walking': 0, 'pus_filled_pimples': 0,
                 'blackheads': 0, 'scurring': 0, 'skin_peeling': 0, 'silver_like_dusting': 0, 'small_dents_in_nails': 0, 'inflammatory_nails': 0,
-                'blister': 0, 'red_sore_around_nose': 1, 'yellow_crust_ooze': 0}
+                'blister': 0, 'red_sore_around_nose': 0, 'yellow_crust_ooze': 0}
+
+    if args.symptoms is not None:
+        # User provided custom symptoms
+        for symptom in args.symptoms:
+            if symptom in symptoms:
+                symptoms[symptom] = 1
+            else:
+                print(f"Warning: Symptom '{symptom}' not recognized.")
+    else:
+        # Default behavior if no custom symptoms provided
+        symptoms['itching'] = 1
+        symptoms['skin_rash'] = 1
+        symptoms['red_sore_around_nose'] = 1
 
     # Prepare Test Data
     df_test = pd.DataFrame(columns=list(symptoms.keys()))
     df_test.loc[0] = np.array(list(symptoms.values()))
 
     # Load pre-trained model
-    clf = load(str("./saved_model/random_forest.joblib"))
-    result = clf.predict(df_test)
-    print(f"Predicted Disease: {result}")
+    model_path = f"./saved_model/{args.model}.joblib"
+    try:
+        clf = load(str(model_path))
+        result = clf.predict(df_test)
+        print(f"Using Model: {args.model}")
+        print(f"Predicted Disease: {result[0]}")
+    except Exception as e:
+        print(f"Error loading model '{args.model}': {e}")
+        print("Make sure you have trained all models by running `python main.py` first.")

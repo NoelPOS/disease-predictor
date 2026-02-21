@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Disease Predictor</title>
+    <link rel="stylesheet" href="/style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    
+    <div class="disclaimer-banner">
+        ⚠️ <strong>Disclaimer:</strong> This is an experimental AI disease prediction model. It is not professional medical advice. Always consult a doctor for diagnosis.
+    </div>
+
+    <div id="app" class="container">
+      
+      <header class="header">
+        <h1>AI Disease Predictor</h1>
+        <p>Select your symptoms below and let the machine learning models predict potential conditions.</p>
+      </header>
+
+      <div class="main-content">
+        
+        <!-- Controls Column -->
+        <section class="controls-panel card">
+            
+            <div class="control-group">
+                <div class="control-header">
+                    <h2>1. Choose a Model</h2>
+                    <span class="badge">4 Available</span>
+                </div>
+                
+                <select id="model-selector" class="dropdown">
+                    <option value="mnb">Multinomial Naive Bayes</option>
+                    <option value="decision_tree" selected>Decision Tree</option>
+                    <option value="random_forest">Random Forest</option>
+                    <option value="gradient_boost">Gradient Boosting</option>
+                </select>
+                <p class="help-text">Select which algorithm to use for inference. By default, Decision Tree is selected.</p>
+            </div>
+
+            <hr class="divider">
+
+            <div class="control-group">
+                 <div class="control-header">
+                    <h2>2. Select Symptoms</h2>
+                    <button id="clear-btn" class="text-btn">Clear All</button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" id="symptom-search" placeholder="Search for a symptom...">
+                </div>
+
+                <div class="symptom-chips" id="symptom-container">
+                    <!-- Javascript will populate the checkboxes here -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Results Column -->
+        <section class="results-panel card glowing-border">
+            <h2>Prediction Result</h2>
+            
+            <div class="result-display">
+                <div id="loading-spinner" class="spinner hidden"></div>
+                <div id="prediction-text" class="prediction-text">Select symptoms to see a prediction</div>
+                <div id="prediction-model-used" class="model-used hidden">Model Used: <span>Decision Tree</span></div>
+            </div>
+            
+            <button id="predict-btn" class="primary-btn" disabled>Predict Disease</button>
+            <div id="error-message" class="error-text hidden"></div>
+        </section>
+
+      </div>
+    </div>
+    
+    <!-- Load required libraries and our main script -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

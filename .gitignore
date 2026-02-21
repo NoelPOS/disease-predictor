@@ -130,3 +130,10 @@ dmypy.json
 
 # PyCharm IDE
 .idea
+
+# Web ignores
+web/node_modules/
+web/dist/
+
+# Large Model Files
+saved_model/*.joblib

@@ -76,7 +76,7 @@ class DiseasePrediction:
     # Features Correlation
     def _feature_correlation(self, data_frame=None, show_fig=False):
         # Get Feature Correlation
-        corr = data_frame.corr()
+        corr = data_frame.select_dtypes(include=['number']).corr()
         sn.heatmap(corr, square=True, annot=False, cmap="YlGnBu")
         plt.title("Feature Correlation")
         plt.tight_layout()
@@ -158,13 +158,19 @@ class DiseasePrediction:
 
 
 if __name__ == "__main__":
-    # Model Currently Training
-    current_model_name = 'decision_tree'
-    # Instantiate the Class
-    dp = DiseasePrediction(model_name=current_model_name)
-    # Train the Model
-    dp.train_model()
-    # Get Model Performance on Test Data
-    test_accuracy, classification_report = dp.make_prediction(saved_model_name=current_model_name)
-    print("Model Test Accuracy: ", test_accuracy)
-    print("Test Data Classification Report: \n", classification_report)
+    # Models to train
+    models = ['mnb', 'decision_tree', 'random_forest', 'gradient_boost']
+    
+    for current_model_name in models:
+        print(f"\n{'='*50}")
+        print(f"Training Model: {current_model_name}")
+        print(f"{'='*50}")
+        
+        # Instantiate the Class
+        dp = DiseasePrediction(model_name=current_model_name)
+        # Train the Model
+        dp.train_model()
+        # Get Model Performance on Test Data
+        test_accuracy, test_clf_report = dp.make_prediction(saved_model_name=current_model_name)
+        print(f"Model Test Accuracy ({current_model_name}): ", test_accuracy)
+        print("Test Data Classification Report: \n", test_clf_report)
